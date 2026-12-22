@@ -1,5 +1,11 @@
-import Image from "next/image";
+import CompanyIntro from "@/components/CompanyIntro";
 
 export default function Home() {
-  return <div></div>;
+  
+  return (
+    <main>
+      {/* <HeroCarousel /> David */}
+      <CompanyIntro />
+    </main>
+  );
 }
