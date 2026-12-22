@@ -138,13 +138,13 @@ export default function Hero() {
         ))}
       </div>
 
-      <button
+      {/* <button
         type="button"
         onClick={() => setIsPlaying((playing) => !playing)}
         className="absolute bottom-4 right-4 rounded-full bg-black/60 px-4 py-2 text-sm text-white hover:bg-black/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white motion-reduce:hidden"
       >
         {isPlaying ? "Pause" : "Play"}
-      </button>
+      </button> */}
     </section>
   );
 }
