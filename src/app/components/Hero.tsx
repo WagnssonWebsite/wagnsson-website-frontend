@@ -1,0 +1,109 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+
+type Slide = {
+  src: string; 
+  alt: string; 
+  href?: string; 
+};
+
+const slides: Slide[] = [
+  { src: "../../public/hero/hero-1.jpg", alt: "Placeholder image 1" },
+  { src: "../../public/hero/hero-2.jpg", alt: "Placeholder image 2" },
+  { src: "../../public/hero/hero-3.jpg", alt: "Placeholder image 3" },
+];
+
+const INTERVAL_MS = 5000;
+
+export default function Hero() {
+
+  const trackRef = useRef<HTMLDivElement>(null);
+
+  const isInteracting = useRef(false);
+ 
+  const [isPlaying, setIsPlaying] = useState(true);
+
+  useEffect(() => {
+    if (!isPlaying) return;
+
+    const timer = window.setInterval(() => {
+      const track = trackRef.current;
+      if (!track || isInteracting.current) return;
+
+      // Respect the operating system's "reduce motion" setting.
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      const current = Math.round(track.scrollLeft / track.clientWidth);
+      const next = (current + 1) % slides.length;
+      track.scrollTo({ left: next * track.clientWidth, behavior: "smooth" });
+    }, INTERVAL_MS);
+
+    return () => window.clearInterval(timer);
+  }, [isPlaying]);
+
+  return (
+
+    <section
+      aria-label="Highlights"
+      className="relative h-[60svh] w-full sm:h-[65svh] lg:h-[75svh]"
+    >
+
+      <div
+        ref={trackRef}
+        className="flex h-full snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        onMouseEnter={() => (isInteracting.current = true)}
+        onMouseLeave={() => (isInteracting.current = false)}
+        onTouchStart={() => (isInteracting.current = true)}
+        onTouchEnd={() => (isInteracting.current = false)}
+        onTouchCancel={() => (isInteracting.current = false)}
+        onFocus={() => (isInteracting.current = true)}
+        onBlur={() => (isInteracting.current = false)}
+      >
+        {slides.map((slide, index) => {
+          const image = (
+            <Image
+              src={slide.src}
+              alt={slide.alt}
+              fill
+              sizes="100vw"
+              loading={index === 0 ? "eager" : "lazy"}
+              fetchPriority={index === 0 ? "high" : "auto"}
+              className="object-cover"
+            />
+          );
+
+          return (
+
+            <div key={slide.src} className="relative h-full w-full shrink-0 snap-start">
+              {slide.href ? (
+                <Link href={slide.href} className="block h-full">
+                  {image}
+                </Link>
+              ) : (
+                image
+              )}
+            </div>
+          );
+        })}
+      </div>
+
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-6 pt-24 sm:p-10 sm:pt-32 lg:p-14 lg:pt-40">
+   
+        <p className="max-w-[80%] font-serif text-2xl leading-snug text-white sm:max-w-md sm:text-3xl lg:max-w-xl lg:text-4xl">
+          “A short message or quote goes here.”
+        </p>
+      </div>
+
+      <button
+        type="button"
+        onClick={() => setIsPlaying((playing) => !playing)}
+        className="absolute bottom-4 right-4 rounded-full bg-black/60 px-4 py-2 text-sm text-white hover:bg-black/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white motion-reduce:hidden"
+      >
+        {isPlaying ? "Pause" : "Play"}
+      </button>
+    </section>
+  );
+}
