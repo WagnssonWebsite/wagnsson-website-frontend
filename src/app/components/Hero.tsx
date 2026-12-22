@@ -26,6 +26,7 @@ export default function Hero() {
   const isInteracting = useRef(false);
 
   const [isPlaying, setIsPlaying] = useState(true);
+  const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
     if (!isPlaying) return;
@@ -54,6 +55,8 @@ export default function Hero() {
         ref={trackRef}
         onScroll={(event) => {
           const track = event.currentTarget;
+          const nearest = Math.round(track.scrollLeft / track.clientWidth);
+          setActiveIndex(nearest % slides.length);
           if (track.scrollLeft >= slides.length * track.clientWidth - 1) {
             track.scrollTo({ left: 0, behavior: "instant" });
           }
@@ -98,10 +101,41 @@ export default function Hero() {
         })}
       </div>
 
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-6 pt-24 sm:p-10 sm:pt-32 lg:p-14 lg:pt-40">
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-6 pt-24 pb-16 sm:p-10 sm:pt-32 sm:pb-16 lg:p-14 lg:pt-40 lg:pb-16">
         <p className="max-w-[80%] font-serif text-2xl leading-snug text-white sm:max-w-md sm:text-3xl lg:max-w-xl lg:text-4xl">
           Välkomment till Wagnsson Sports & Entertainment!
         </p>
+      </div>
+
+      {/* Slider buttons */}
+
+      <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-1">
+        {slides.map((slide, index) => (
+          <button
+            key={slide.src}
+            type="button"
+            aria-label={`Show image ${index + 1}`}
+            aria-current={index === activeIndex}
+            className="flex h-9 items-center px-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+            onClick={() => {
+              const track = trackRef.current;
+              if (!track) return;
+              const reduce = window.matchMedia(
+                "(prefers-reduced-motion: reduce)",
+              ).matches;
+              track.scrollTo({
+                left: index * track.clientWidth,
+                behavior: reduce ? "instant" : "smooth",
+              });
+            }}
+          >
+            <span
+              className={`h-2 rounded-full transition-all duration-300 motion-reduce:transition-none ${
+                index === activeIndex ? "w-8 bg-white" : "w-4 bg-white/50"
+              }`}
+            />
+          </button>
+        ))}
       </div>
 
       <button
