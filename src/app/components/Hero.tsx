@@ -27,6 +27,7 @@ export default function Hero() {
 
   const [isPlaying, setIsPlaying] = useState(true);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [timerReset, setTimerReset] = useState(0);
 
   useEffect(() => {
     if (!isPlaying) return;
@@ -44,7 +45,7 @@ export default function Hero() {
     }, INTERVAL_MS);
 
     return () => window.clearInterval(timer);
-  }, [isPlaying]);
+  }, [isPlaying, activeIndex, timerReset]);
 
   return (
     <section
@@ -118,6 +119,7 @@ export default function Hero() {
             aria-current={index === activeIndex}
             className="flex h-9 items-center px-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
             onClick={() => {
+              setTimerReset((count) => count + 1);
               const track = trackRef.current;
               if (!track) return;
               const reduce = window.matchMedia(
