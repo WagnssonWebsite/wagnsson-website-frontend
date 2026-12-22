@@ -1,11 +1,14 @@
+import Header from "@/components/Header"
 import CompanyIntro from "@/components/CompanyIntro";
 
 export default function Home() {
   
   return (
     <main>
-      {/* <HeroCarousel /> David */}
-      <CompanyIntro />
+      <Header/>
+            <CompanyIntro />
+
     </main>
-  );
+  )
+ 
 }
