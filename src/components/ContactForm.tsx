@@ -47,9 +47,9 @@ export default function ContactForm() {
     <>
       <form
         onSubmit={handleSubmit}
-        className="flex flex-col gap-5 justify-center items-center">
-        <label>
-          Name:
+        className="flex w-full flex-col gap-5">
+        <label className="flex flex-col gap-2 text-sm font-medium">
+          Name
           <input
             type="text"
             value={name}
@@ -57,11 +57,12 @@ export default function ContactForm() {
             placeholder="Enter Your Full Name"
             maxLength={50}
             onChange={handleName}
+            className="w-full rounded-lg border border-ink/15 bg-white px-4 py-3 text-base font-normal text-ink shadow-sm outline-none transition placeholder:text-ink/45 focus:border-ink/50 focus:ring-2 focus:ring-ink/10"
             required
           />
         </label>
-        <label>
-          Email:
+        <label className="flex flex-col gap-2 text-sm font-medium">
+          Email
           <input
             type="email"
             value={email}
@@ -69,12 +70,13 @@ export default function ContactForm() {
             placeholder="Enter Your Email"
             maxLength={100}
             onChange={handleEmail}
+            className="w-full rounded-lg border border-ink/15 bg-white px-4 py-3 text-base font-normal text-ink shadow-sm outline-none transition placeholder:text-ink/45 focus:border-ink/50 focus:ring-2 focus:ring-ink/10"
             required
           />
         </label>
-        <label>
-          Select why you are contacting us:
-          <select name="category" value={category} onChange={handleCategory}>
+        <label className="flex flex-col gap-2 text-sm font-medium">
+          Select why you are contacting us
+          <select name="category" value={category} onChange={handleCategory} className="w-full rounded-lg border border-ink/15 bg-white px-4 py-3 text-base font-normal text-ink shadow-sm outline-none transition focus:border-ink/50 focus:ring-2 focus:ring-ink/10">
             <option value="general">General Contact</option>
             <option value="football">Football</option>
             <option value="handball">Handball</option>
@@ -82,20 +84,23 @@ export default function ContactForm() {
             <option value="alpine">Alpine Skiing</option>
           </select>
         </label>
-        <label>
-          Message:
+        <label className="flex flex-col gap-2 text-sm font-medium">
+          Message
           <textarea
             name="message"
             value={message}
             maxLength={1000}
             rows={4}
+            className="w-full resize-y rounded-lg border border-ink/15 bg-white px-4 py-3 text-base font-normal text-ink shadow-sm outline-none transition placeholder:text-ink/45 focus:border-ink/50 focus:ring-2 focus:ring-ink/10"
             onChange={handleMessage}
             required></textarea>
         </label>
-        <button type="submit"> {loading ? "Sending" : "Send"} </button>
+        <button type="submit" className="self-start cursor-pointer rounded-lg bg-ink px-6 py-3 font-medium text-white transition hover:bg-ink/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
+          {loading ? "Sending" : "Send"}
+        </button>
       </form>
 
-      {error && <p>{error}</p>}
+      {error && <p role="alert" className="mt-4 rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800">{error}</p>}
     </>
   );
 }
