@@ -1,11 +1,11 @@
-import Header from "@/components/Header"
+import Hero from "./components/Hero";
 import CompanyIntro from "@/components/CompanyIntro";
-import Footer from "@/components/Footer";
 
 export default function Home() {
   
   return (
     <main>
+      <Hero />
       <CompanyIntro />
     </main>
   )
